@@ -1,0 +1,33 @@
+pipeline {
+    agent any
+
+    stages {
+
+        stage('Say Hello') {
+            steps {
+                echo 'Hello from Jenkins Declarative Pipeline'
+            }
+        }
+
+        stage('Build Java App') {
+            steps {
+                echo 'Compiling Java files'
+                bat 'javac src\\main\\java\\App.java src\\test\\java\\AppTest.java'
+            }
+        }
+
+        stage('Run Application') {
+            steps {
+                echo 'Running Java application'
+                bat 'java -cp src\\main\\java App'
+            }
+        }
+
+        stage('Run Tests') {
+            steps {
+                echo 'Running Java tests'
+                bat 'java -cp src\\main\\java;src\\test\\java AppTest'
+            }
+        }
+    }
+}
